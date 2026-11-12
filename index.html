@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaenpier Tom Llamocca Aguero | Desarrollador web Full Stack</title>
+<meta name="description" content="Portafolio de Jaenpier Tom Llamocca Aguero. Desarrollador web Full Stack, estudiante de Ingeniería de Software con Inteligencia Artificial en SENATI. React, Node.js, Laravel, MySQL y PostgreSQL.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Perfil: Linear. Casi monocromo, un solo acento, bordes de 1px, sin sombras, sin animaciones. */
+  :root{
+    /* Anchos de pantalla: narrow 375, medium 768, wide 1280 */
+    --vp-narrow:375px;
+    --vp-medium:768px;
+    --vp-wide:1440px;
+
+    /* Espaciado: cuadrícula de 8 (4 para detalles) */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px;
+
+    /* Tipografía: 3 pesos y 3 tamaños base; títulos con escala de 1.125 */
+    --w-regular:400; --w-medium:500; --w-semibold:600; color-scheme:dark;
+    --t-meta:.75rem;       /* 12px */
+    --t-secondary:.875rem; /* 14px */
+    --t-body:1rem;         /* 16px */
+    --t-h3:1.125rem;       /* paso 1 */
+    --t-h2:1.424rem;       /* paso 3 */
+    --t-h1-min:2.027rem;   /* paso 6 */
+    --t-h1-max:2.566rem;   /* paso 8 */
+    --lh-tight:1.2; --lh-body:1.55; --lh-meta:1.4;
+
+    /* Color: 60% lienzo, 30% superficies, 10% acento */
+    --l0:#0a0a0a;              /* lienzo */
+    --l1:#141414;              /* superficies */
+    --ink:#fafafa;
+    --muted:#a8a8b3;           /* 8:1 sobre el lienzo */
+    --hair:#2a2a2e;            /* líneas finas */
+    --border:rgba(255,255,255,.16);
+    --control:#7a7a85;         /* borde de controles, más de 3:1 */
+    --accent:#a5b4fc;          /* único acento */
+    --ok:#4ade80;
+
+    --soft:#d4d4d8;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --radius:6px;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);font-size:var(--t-body);font-weight:var(--w-regular);line-height:var(--lh-body);background:var(--l0);color:var(--ink);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  ul{list-style:none}
+  a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  a:hover{color:#fff}
+  h1,h2,h3{font-weight:var(--w-semibold);line-height:var(--lh-tight);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .meta{font-size:var(--t-meta);line-height:var(--lh-meta)}
+
+  .skip{position:absolute;left:-999px;top:var(--s2);background:var(--ink);color:#0a0a0a;padding:var(--s3) var(--s4);border-radius:var(--radius);z-index:300;text-decoration:none}
+  .skip:focus{left:var(--s2)}
+
+  /* Encabezado: ocupa todo el ancho, sin límite */
+  header{position:sticky;top:0;z-index:100;background:var(--l0);border-bottom:1px solid var(--hair)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);height:var(--s16);padding-inline:var(--s6)}
+  .brand{font-weight:var(--w-semibold);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  nav ul{display:flex;gap:var(--s1)}
+  nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);color:var(--muted);text-decoration:none;font-size:var(--t-secondary);font-weight:var(--w-medium);border-radius:var(--radius)}
+  nav a:hover{color:var(--ink);background:#1f1f24}
+  .menu-btn{display:none;min-width:44px;min-height:44px;background:var(--l1);border:1px solid var(--control);border-radius:var(--radius);color:var(--ink);cursor:pointer;place-items:center}
+  .menu-btn svg{width:20px;height:20px}
+
+  /* Contenido principal: se limita a 1280px y se centra */
+  main{width:100%;max-width:var(--vp-wide);margin-inline:auto;padding-inline:var(--s6)}
+  section{padding-block:var(--s16);border-top:1px solid var(--hair)}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s8)}
+  .label{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--hair)}
+  .label h2{font-size:clamp(1.424rem,1.6vw + 1rem,1.802rem);letter-spacing:-.02em}
+  .label p{font-size:var(--t-secondary);color:var(--muted)}
+
+  /* Botones */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s4);font:inherit;font-size:var(--t-secondary);font-weight:var(--w-medium);text-decoration:none;border-radius:var(--radius);border:1px solid var(--accent);background:var(--accent);color:#0a0a0a;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
+  .btn:active{transform:scale(.97)}
+  .btn:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+  .btn.alt{background:var(--l1);color:var(--ink);border-color:var(--control)}
+  .btn.alt:hover{background:#1f1f24;color:var(--ink);border-color:var(--ink)}
+
+  /* Superficie L1: borde de 1px, sin sombra */
+  .frame{background:var(--l1);border:1px solid var(--border);border-radius:var(--radius)}
+
+  /* Perfil */
+  .hero{position:relative;isolation:isolate;padding-block:var(--s16) 88px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:var(--s16);align-items:center}
+  .hero::before{content:"";position:absolute;inset:0 calc(var(--s6) * -1);z-index:-1;pointer-events:none;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:48px 48px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 30% 45%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse 75% 85% at 30% 45%,#000 0%,transparent 72%)}
+  .hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-6%;top:50%;width:620px;height:620px;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(165,180,252,.16),transparent);}
+  .status{display:inline-flex;align-items:center;gap:var(--s2);padding:6px var(--s3) 6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--l1);font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-medium);color:var(--muted);margin-bottom:var(--s6)}
+  .dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+  .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ping 2.4s var(--ease) infinite}
+  h1{font-size:clamp(2.5rem,5.2vw + .4rem,4.25rem);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+  h1 span{display:block}
+  h1 .sur{color:var(--accent)}
+  .role{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s6);font-size:1.25rem;font-weight:var(--w-medium);color:var(--ink);letter-spacing:-.01em}
+  .role::before{content:"";width:32px;height:2px;border-radius:2px;background:var(--accent);flex:none}
+  .lead{margin-top:var(--s6);max-width:50ch;font-size:1.1875rem;line-height:1.6;color:var(--soft);text-wrap:pretty}
+  .lead strong{color:var(--ink);font-weight:var(--w-medium)}
+  .cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s8)}
+  .cta .btn{gap:var(--s2)}
+  .cta .btn:not(.alt){min-height:48px;padding:0 var(--s6);font-weight:var(--w-semibold);box-shadow:0 8px 20px -8px rgba(0,0,0,.8)}
+  .cta .btn:not(.alt):hover{box-shadow:0 10px 24px -8px rgba(0,0,0,.9)}
+  .cta .btn:not(.alt) svg{width:18px;height:18px}
+  .cta svg{width:16px;height:16px;flex:none}
+  .id{overflow:hidden}
+  .id-head{display:flex;align-items:center;gap:var(--s6);padding:var(--s8) var(--s8);background:#19191d;border-bottom:1px solid var(--border)}
+  .photo{position:relative;flex:none;width:120px;height:120px;border-radius:50%;overflow:hidden;background:var(--l0);border:2px solid var(--accent);box-shadow:0 0 0 5px #19191d,0 0 0 6px var(--border)}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photo span{position:absolute;inset:0;display:grid;place-items:center;font-weight:var(--w-semibold);font-size:var(--t-h2);color:var(--accent)}
+  .id-head strong{display:block;font-size:var(--t-h2);font-weight:var(--w-semibold);line-height:var(--lh-tight);letter-spacing:-.02em}
+  .id-head .loc{display:flex;align-items:center;gap:6px}
+  .id-head .loc svg{width:16px;height:16px;flex:none;color:var(--accent)}
+  .id-head span{display:block;margin-top:var(--s2);font-size:var(--t-body);color:var(--muted)}
+  .data div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s3);padding:var(--s6);border-top:1px solid var(--hair);font-size:var(--t-body)}
+  .data div:first-child{border-top:none}
+  .data dt{display:flex;align-items:flex-start;gap:var(--s2);color:var(--muted)}
+  .data dt svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--accent)}
+  .data dd{font-weight:var(--w-medium)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px}
+  .stack span{padding:2px 8px;border:1px solid var(--border);border-radius:var(--radius);background:#1d1d22;font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-medium);color:var(--soft)}
+
+  /* Entrada del perfil: un solo momento, visible por defecto */
+  .rise{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--i,0) * 80ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  @keyframes ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.rise,.dot::after{animation:none}}
+
+  /* Habilidades */
+  .skills{display:flex;flex-direction:column;gap:var(--s4)}
+  .ico{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--border);border-radius:var(--radius);background:#1d1d22;color:var(--accent)}
+  .ico svg{width:20px;height:20px}
+  .sk-head{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
+  .sk-head h3{font-size:var(--t-h3);letter-spacing:-.01em}
+  .sk-head p{margin-top:2px;font-size:var(--t-meta);line-height:var(--lh-meta);color:var(--muted)}
+
+  /* Recorrido: interfaz, API y datos */
+  .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(180deg,#17171b,var(--l1))}
+  .flow-col{position:relative;padding:var(--s6)}
+  .flow-col + .flow-col{border-left:1px solid var(--hair)}
+  .join{position:absolute;z-index:2;top:var(--s6);right:-15px;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--control);border-radius:50%;background:var(--l0);color:var(--accent)}
+  .join svg{width:14px;height:14px}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+  .tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--s2);padding:var(--s3) var(--s2);min-height:92px;border:1px solid var(--border);border-radius:10px;background:#1a1a1e;text-align:center;transition:border-color .2s var(--ease),background-color .2s var(--ease),transform .2s var(--ease)}
+  .tile:hover{border-color:var(--accent);background:#202026;transform:translateY(-3px)}
+  .lg{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:10px;background:#f4f4f5}
+  .lg img{width:28px;height:28px}
+  .lg-svg{background:#1d1d22;border:1px solid var(--border);color:var(--accent)}
+  .lg-svg svg{width:24px;height:24px}
+  .tn{font-size:var(--t-meta);line-height:1.25;font-weight:var(--w-medium);color:var(--soft)}
+
+  .duo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:var(--s4);align-items:stretch}
+  .duo .sk:first-child .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .duo .sk:last-child .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .sk{padding:var(--s6)}
+
+  .soft-wrap{margin-top:var(--s2)}
+  .soft-title{font-size:var(--t-secondary);color:var(--muted);margin-bottom:var(--s3)}
+  .softs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+  .softs li{display:flex}
+  .soft-btn{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);padding:var(--s4);font-size:var(--t-secondary);font-weight:var(--w-semibold);line-height:1.3;transition:border-color .2s var(--ease),transform .2s var(--ease),background-color .2s var(--ease)}
+  .soft-btn:hover{border-color:var(--control);transform:translateY(-2px)}
+
+  /* Elegir una ficha: panel de detalle fijo */
+  .tile{width:100%;height:112px;font:inherit;color:inherit;cursor:pointer;appearance:none}
+  .tn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tile[aria-pressed="true"]{border-color:var(--accent);background:#23232b}
+  .tile[aria-pressed="true"] .tn{color:var(--ink)}
+  .soft-btn{width:100%;height:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;appearance:none}
+  .soft-btn[aria-pressed="true"]{border-color:var(--accent);background:#23232b}
+  .dock{position:sticky;bottom:var(--s4);z-index:5;display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s6);border:1px solid var(--control);border-radius:12px;background:#17171b;box-shadow:0 16px 32px -16px rgba(0,0,0,.95)}
+  .dock .lg{width:60px;height:60px;border-radius:14px}
+  .dock .lg img{width:38px;height:38px}
+  .dock .lg svg{width:28px;height:28px}
+  .dock-txt{min-width:0}
+  .dock-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+  .dock-top strong{font-size:var(--t-h3);font-weight:var(--w-semibold);letter-spacing:-.01em}
+  .dock-cat{padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-medium);color:var(--accent)}
+  .dock p{margin-top:var(--s1);font-size:var(--t-secondary);line-height:1.5;color:var(--soft)}
+  .dock.swap .dock-txt{animation:swap .35s var(--ease)}
+  @keyframes swap{from{opacity:0;transform:translateY(4px)}}
+  @media (prefers-reduced-motion:reduce){.dock.swap .dock-txt{animation:none}}
+
+  /* Proyectos: explorador de carpetas */
+  .explorer{display:grid;grid-template-columns:300px minmax(0,1fr);overflow:hidden}
+  .tree{contain:size;position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a42 transparent;padding:var(--s4);background:#131316;border-right:1px solid var(--hair)}
+  .tree-root{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3);padding:0 var(--s2);font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-semibold);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .tree-root svg{width:16px;height:16px}
+  .folder + .folder{margin-top:var(--s2)}
+  .fold,.file{display:flex;align-items:center;width:100%;min-height:44px;font:inherit;font-size:var(--t-secondary);text-align:left;color:var(--soft);background:transparent;border:0;border-radius:var(--radius);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+  .fold{gap:var(--s2);padding:0 var(--s2);font-weight:var(--w-semibold)}
+  .fold:hover,.file:hover{background:#1c1c21;color:var(--ink)}
+  .fold svg{width:16px;height:16px;flex:none}
+  .fold svg:first-child{transition:transform .2s var(--ease);color:var(--muted)}
+  .fold[aria-expanded="true"] svg:first-child{transform:rotate(90deg)}
+  .fold svg:nth-child(2){color:var(--accent)}
+  .fn{flex:1}
+  .count{min-width:22px;padding:1px 7px;border:1px solid var(--border);border-radius:999px;font-size:var(--t-meta);line-height:var(--lh-meta);text-align:center;color:var(--muted)}
+  .files{margin:2px 0 0 15px;padding-left:var(--s3);border-left:1px solid var(--hair)}
+  .files[hidden]{display:none}
+  .file{gap:var(--s2);padding:var(--s2) var(--s3) var(--s2) var(--s2);font-weight:var(--w-medium)}
+  .file svg{width:16px;height:16px;flex:none;color:var(--muted)}
+  .file[aria-current="true"]{background:#23232b;color:var(--ink)}
+  .file[aria-current="true"] svg{color:var(--accent)}
+
+  .viewer{min-width:0}
+  .proj[hidden]{display:none}
+  .proj{animation:swap .4s var(--ease)}
+  @keyframes swap{from{opacity:0;transform:translateY(6px)}}
+  @media (prefers-reduced-motion:reduce){.proj{animation:none}}
+  .pathbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:0 var(--s6);min-height:44px;border-bottom:1px solid var(--hair);font-size:var(--t-secondary);color:var(--muted)}
+  .pathbar strong{color:var(--ink);font-weight:var(--w-medium)}
+  .pathbar .sl{color:var(--control)}
+  .proj-grid{display:flex;flex-direction:column}
+  .shot{position:relative;overflow:hidden;background:#0f0f12;border-bottom:1px solid var(--hair);aspect-ratio:21/9}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s var(--ease)}
+  .proj:hover .shot img{transform:scale(1.03)}
+  [id^="p-arduino-"] .shot,#p-led-bateria .shot{background:#fff}
+  [id^="p-arduino-"] .shot img,#p-led-bateria .shot img{object-fit:contain;object-position:center}
+  .p-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s8);padding:var(--s6)}
+  .cat{display:inline-block;font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-semibold);color:var(--accent);letter-spacing:.02em}
+  .p-main h3{margin-top:var(--s2);font-size:var(--t-h2);letter-spacing:-.02em}
+  .what{margin-top:var(--s2);color:var(--soft)}
+  .points{margin-top:var(--s4);display:grid;gap:var(--s2)}
+  .points li{position:relative;padding-left:var(--s4);font-size:var(--t-secondary);color:var(--muted)}
+  .points li::before{content:"";position:absolute;left:var(--s1);top:.7em;width:4px;height:4px;background:var(--ink)}
+  .team{margin-top:var(--s3);color:var(--muted)}
+  .p-foot{display:grid;align-content:start;gap:var(--s4);padding-left:var(--s6);border-left:1px solid var(--hair)}
+  .tech-ico{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .tech-ico li{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border);border-radius:var(--radius);background:#1a1a1e}
+  .tech-ico img{width:22px;height:22px;padding:2px;border-radius:4px;background:#f4f4f5}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .links{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .pl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--s4);font-size:var(--t-secondary);font-weight:var(--w-medium);color:var(--ink);text-decoration:none;border:1px solid var(--control);border-radius:var(--radius);transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+  .pl:hover{background:#1f1f24;border-color:var(--ink);color:var(--ink)}
+  .pl:active{transform:scale(.97)}
+  .pl svg{width:16px;height:16px;flex:none}
+  .pl.main{background:var(--ink);border-color:var(--ink);color:#0a0a0a}
+  .pl.main:hover{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
+
+  /* Certificados */
+  .hand{display:flex;justify-content:center;align-items:flex-end;min-height:290px;padding:var(--s8) var(--s4) var(--s4)}
+  .hand li{flex:none;margin-left:-62px;transform-origin:50% 130%;transform:translateY(var(--y)) rotate(var(--r));transition:transform .35s var(--ease);z-index:var(--i)}
+  .hand li:first-child{margin-left:0}
+  .hand li:hover,.hand li:focus-within{transform:translateY(-34px) rotate(0deg) scale(1.1);z-index:50}
+  .hc{display:flex;flex-direction:column;width:176px;padding:0;overflow:hidden;font:inherit;text-align:left;color:var(--ink);background:#17171b;border:1px solid var(--control);border-radius:12px;box-shadow:0 14px 24px -14px rgba(0,0,0,.95);cursor:pointer;appearance:none;transition:border-color .2s var(--ease)}
+  .hc:hover,.hc:focus-visible{border-color:var(--accent)}
+  .hc-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#f4f4f5;border-bottom:1px solid var(--border)}
+  .hc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+  .hc-body{display:flex;flex-direction:column;gap:4px;padding:var(--s2) var(--s3) var(--s3)}
+  .hc-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+  .hc-badge{font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-semibold);color:var(--accent)}
+  .hc-star{color:#fcd34d;font-size:var(--t-meta);line-height:1}
+  .hc-body strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;font-size:var(--t-meta);font-weight:var(--w-semibold);line-height:1.3}
+  .hc-body small{font-size:var(--t-meta);line-height:var(--lh-meta);color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){.hand li{transition:none}}
+
+  /* Ventana para ver el certificado en grande */
+  .cdlg{margin:auto;width:min(1040px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;overflow:hidden;color:var(--ink);background:#131316;border:1px solid var(--control);border-radius:14px;box-shadow:0 32px 64px -24px rgba(0,0,0,.9)}
+  .cdlg[open]{display:flex;flex-direction:column;animation:pop .28s var(--ease)}
+  .cdlg::backdrop{background:rgba(0,0,0,.8)}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+  @media (prefers-reduced-motion:reduce){.cdlg[open]{animation:none}}
+  .cd-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) var(--s4) var(--s3) var(--s6);border-bottom:1px solid var(--hair)}
+  .cd-txt{display:flex;flex-direction:column;min-width:0}
+  .cd-org{font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-semibold);color:var(--accent)}
+  .cd-txt strong{font-size:var(--t-body);font-weight:var(--w-semibold);line-height:1.3}
+  .cd-meta{font-size:var(--t-secondary);color:var(--muted)}
+  .cd-act{display:flex;align-items:center;gap:var(--s2);flex:none}
+  .cd-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-width:44px;min-height:44px;padding:0 var(--s3);font:inherit;font-size:var(--t-secondary);font-weight:var(--w-medium);color:var(--ink);text-decoration:none;background:transparent;border:1px solid var(--control);border-radius:var(--radius);cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
+  .cd-btn:hover{background:#1f1f24;border-color:var(--ink);color:var(--ink)}
+  .cd-btn:active{transform:scale(.97)}
+  .cd-btn svg{width:18px;height:18px;flex:none}
+  .cd-btn.dl{background:var(--ink);border-color:var(--ink);color:#0a0a0a}
+  .cd-btn.dl:hover{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
+  .cd-view{overflow:auto;background:#0d0d10;padding:var(--s4)}
+  .cd-view img{display:block;width:100%;height:auto;max-width:900px;margin-inline:auto;border-radius:6px;background:#fff}
+
+    .block + .block{margin-top:var(--s8)}
+  .block > h3{font-size:var(--t-secondary);color:var(--muted);margin-bottom:var(--s3)}
+  .item{padding:var(--s4) var(--s6)}
+  .item strong{display:block;font-weight:var(--w-semibold)}
+  .item .sub{color:var(--muted);font-size:var(--t-secondary)}
+
+  /* Contacto */
+
+  /* Contacto */
+  .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;background:linear-gradient(180deg,#17171b,var(--l1))}
+  .c-info{padding:var(--s8)}
+  .c-info h3{font-size:clamp(1.424rem,1.6vw + 1rem,1.802rem);letter-spacing:-.02em;line-height:1.15}
+  .hl{color:var(--accent)}
+  .c-info > p{margin-top:var(--s3);max-width:46ch;color:var(--soft)}
+  .c-list{display:grid;gap:var(--s2);margin-top:var(--s6)}
+  .crow{display:flex;align-items:center;gap:var(--s3);min-height:60px;padding:var(--s2) var(--s4) var(--s2) var(--s2);border:1px solid var(--border);border-radius:10px;background:#1a1a1e;color:var(--ink);text-decoration:none;transition:border-color .2s var(--ease),background-color .2s var(--ease),transform .2s var(--ease)}
+  a.crow:hover{border-color:var(--accent);background:#202026;color:var(--ink);transform:translateX(2px)}
+  a.crow:active{transform:scale(.99)}
+  .crow .ct{min-width:0;flex:1}
+  .crow small{display:block;font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .crow strong{display:block;font-weight:var(--w-medium);word-break:break-word}
+  .crow .go{display:grid;place-items:center;flex:none;color:var(--muted);transition:color .2s var(--ease)}
+  a.crow:hover .go{color:var(--accent)}
+  .crow .go svg{width:16px;height:16px}
+  .c-form{display:flex;flex-direction:column;gap:var(--s4);padding:var(--s8);border-left:1px solid var(--hair);background:#131316}
+  .f-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+  .field label{display:block;margin-bottom:var(--s2);font-size:var(--t-meta);line-height:var(--lh-meta);font-weight:var(--w-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .field input,.field textarea{display:block;width:100%;min-height:48px;padding:var(--s3) var(--s4);font:inherit;font-size:1rem;color:var(--ink);background:#0d0d10;border:1px solid var(--control);border-radius:10px;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+  .field textarea{min-height:148px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:#8a8a95}
+  .field input:hover,.field textarea:hover{border-color:#9a9aa6}
+  .field input:focus-visible,.field textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(165,180,252,.25)}
+  .field [aria-invalid="true"]{border-color:#f87171}
+  .send{gap:var(--s2);min-height:52px;font-size:1rem;font-weight:var(--w-semibold)}
+  .send svg{width:18px;height:18px}
+  .f-note{font-size:var(--t-secondary);color:var(--muted)}
+  .f-note.err{color:#fca5a5}
+  .f-note.ok{color:#86efac}
+
+  footer{border-top:1px solid var(--hair)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;padding:var(--s4) var(--s6);color:var(--muted);font-size:var(--t-secondary)}
+  .foot a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* Medium: de 768px a 1279px */
+  @media (min-width:768px) and (max-width:1023.98px){
+    .hero{grid-template-columns:minmax(0,1fr) 340px;gap:var(--s8)}
+    .contact{grid-template-columns:minmax(0,1fr)}
+    .c-form{border-left:0;border-top:1px solid var(--hair)}
+    .explorer{grid-template-columns:240px minmax(0,1fr)}
+    .hand li{margin-left:-90px}
+    .p-main{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+    .p-foot{padding-left:0;border-left:0;padding-top:var(--s4);border-top:1px solid var(--hair)}
+    .flow{grid-template-columns:minmax(0,1fr)}
+    .flow-col + .flow-col{border-left:0;border-top:1px solid var(--hair)}
+    .join{top:auto;right:auto;bottom:-15px;left:50%;transform:translateX(-50%) rotate(90deg)}
+    .tiles,.duo .sk:first-child .tiles,.duo .sk:last-child .tiles{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+    .duo{grid-template-columns:minmax(0,1fr)}
+    .softs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dock{padding:var(--s3) var(--s4);gap:var(--s3)}
+    .dock .lg{width:48px;height:48px}
+    .dock .lg img{width:30px;height:30px}
+    .id-head{gap:var(--s4);padding:var(--s6)}
+    .photo{width:88px;height:88px}
+    .data div{grid-template-columns:1fr;gap:var(--s1);padding:var(--s4) var(--s6)}
+  }
+
+  /* Narrow: menos de 768px */
+  @media (max-width:767.98px){
+    .menu-btn{display:grid}
+    nav{display:none;position:absolute;top:var(--s16);left:0;right:0;background:var(--l1);border-bottom:1px solid var(--hair);padding:var(--s2) var(--s6) var(--s4)}
+    nav.open{display:block}
+    nav ul{flex-direction:column}
+    nav a{width:100%}
+    .bar{padding-inline:var(--s4)}
+    main{padding-inline:var(--s4)}
+    section{padding-block:var(--s12)}
+    .hero{grid-template-columns:minmax(0,1fr);gap:var(--s12);padding-block:var(--s12);align-items:start}
+    .layout{gap:var(--s6)}
+    .flow{grid-template-columns:minmax(0,1fr)}
+    .flow-col{padding:var(--s4)}
+    .flow-col + .flow-col{border-left:0;border-top:1px solid var(--hair)}
+    .join{top:auto;right:auto;bottom:-15px;left:50%;transform:translateX(-50%) rotate(90deg)}
+    .duo{grid-template-columns:minmax(0,1fr)}
+    .duo .sk:first-child .tiles,.duo .sk:last-child .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sk{padding:var(--s4)}
+    .softs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .item{padding:var(--s4)}
+    .cd-bar{flex-wrap:wrap;padding:var(--s3) var(--s4)}
+    .cd-btn.dl span{display:none}
+    .contact{grid-template-columns:minmax(0,1fr)}
+    .c-info,.c-form{padding:var(--s4)}
+    .c-form{border-left:0;border-top:1px solid var(--hair)}
+    .f-row{grid-template-columns:minmax(0,1fr)}
+    .explorer{grid-template-columns:minmax(0,1fr)}
+    .hand{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding:var(--s6) var(--s4) var(--s4);min-height:0;scrollbar-width:thin}
+    .hand li{margin-left:var(--s3);transform:none;scroll-snap-align:center}
+    .hand li:first-child{margin-left:0}
+    .hand li:hover,.hand li:focus-within{transform:none}
+    .tree{contain:none;max-height:340px;border-right:0;border-bottom:1px solid var(--hair)}
+    .pathbar{padding:0 var(--s4)}
+    .shot{aspect-ratio:16/10}
+    .p-main{grid-template-columns:minmax(0,1fr);gap:var(--s4);padding:var(--s4)}
+    .p-foot{padding-left:0;border-left:0;padding-top:var(--s4);border-top:1px solid var(--hair)}
+    .id-head,.data div{padding-inline:var(--s4)}
+    .photo{width:96px;height:96px}
+    .foot{padding-inline:var(--s4)}
+  }
+
+  /* Para imprimir o guardar como PDF */
+  @media print{
+    header,.cta,.skip,.links,.foot a{display:none}
+    :root{--l0:#fff;--l1:#fff;--ink:#171717;--muted:#444;--hair:#ddd;--accent:#4338ca}
+    body{background:#fff;font-size:12px}
+    section{padding-block:var(--s4);break-inside:avoid}
+    .frame{border-color:#ccc}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido principal</a>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#perfil">Jaenpier Tom Llamocca</a>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#certificados">Certificados</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- PERFIL -->
+  <div class="hero" id="perfil">
+    <div>
+      <p class="status rise" style="--i:0"><span class="dot" aria-hidden="true"></span>Disponibilidad inmediata · Lima, Perú</p>
+      <h1 class="rise" style="--i:1"><span>Jaenpier Tom</span><span class="sur">Llamocca Aguero</span></h1>
+      <p class="role rise" style="--i:2">Desarrollador web Full Stack</p>
+      <p class="lead rise" style="--i:3">Creo aplicaciones web completas: <strong>interfaz clara, API sólida y base de datos bien pensada.</strong> Busco una práctica en desarrollo web donde aportar desde el primer día y seguir creciendo.</p>
+      <div class="cta rise" style="--i:4">
+        <a class="btn" href="https://www.linkedin.com/in/jaenpier-llamocca-aguero-9073893b3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>Ver LinkedIn</a>
+        <a class="btn alt" href="#contacto">Contactar</a>
+        <a class="btn alt" href="https://github.com/TOM-979" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>Ver GitHub</a>
+      </div>
+    </div>
+    <aside class="frame id rise" style="--i:3" aria-label="Datos clave">
+      <div class="id-head">
+        <div class="photo"><span aria-hidden="true">JT</span><img data-src="assets/perfil-1-DPnPn3rA.jpg" alt="Foto de Jaenpier Tom Llamocca Aguero" width="192" height="192"></div>
+        <div><strong>Jaenpier Tom</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Lima, Perú</span></div>
+      </div>
+      <dl class="data">
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Estudios</dt><dd>Ingeniería de Software con Inteligencia Artificial</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>Institución</dt><dd>SENATI · 5.º ciclo</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Busco</dt><dd>Prácticas</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <div class="layout">
+      <div class="label"><h2>Habilidades</h2><p>De la interfaz a la base de datos</p></div>
+      <div class="skills">
+        <div class="frame flow">
+          <div class="flow-col">
+            <div class="sk-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h3>Frontend</h3><p>Lo que ve el usuario</p></div></div><ul class="tiles"><li><button type="button" class="tile" aria-pressed="false" data-n="React" data-d="Librería de JavaScript para construir interfaces con componentes reutilizables. La uso en HuellitaVet, AppInventario y el Sistema de Matrícula."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">React</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Next.js" data-d="Framework de React para sitios rápidos y con buen SEO. Lo usé en mis prácticas preprofesionales."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Next.js</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Astro" data-d="Framework para sitios veloces que envían poco JavaScript. Lo usé en la migración del cotizador web de TuPlus."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/astro/astro-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Astro</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Vite" data-d="Herramienta de desarrollo rápida para proyectos web. Es la base de TuPlus Partners, HuellitaVet, AppInventario y Matrícula."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Vite</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Tailwind CSS" data-d="Estilos con clases utilitarias, directo en el HTML. Lo uso en HuellitaVet y en mis prácticas."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Tailwind CSS</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Bootstrap" data-d="Framework de CSS con componentes listos y diseño adaptable. Lo usé en AppInventario y en el Sistema de Matrícula."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Bootstrap</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="JavaScript" data-d="El lenguaje de la web. Lo uso en el frontend y en el servidor, en TuPlus Partners y en el cotizador."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">JavaScript</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="HTML" data-d="La estructura de toda página web. Lo escribo semántico y accesible, como en este portafolio."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">HTML</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="CSS" data-d="Estilos, diseño adaptable y animaciones. Este portafolio está hecho con CSS propio, sin plantillas."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">CSS</span></button></li></ul>
+            <span class="join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="flow-col">
+            <div class="sk-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="7" cy="6" r=".5"/><circle cx="7" cy="12" r=".5"/><circle cx="7" cy="18" r=".5"/></svg></span><div><h3>Backend</h3><p>Lógica, API y seguridad</p></div></div><ul class="tiles"><li><button type="button" class="tile" aria-pressed="false" data-n="Node.js" data-d="JavaScript en el servidor. Es la base de las APIs de TuPlus Partners, HuellitaVet y AppInventario."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Node.js</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Express" data-d="Framework de Node.js para crear APIs y rutas. Lo uso en TuPlus Partners, HuellitaVet y AppInventario."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Express</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Laravel" data-d="Framework de PHP para aplicaciones web con buena estructura. Lo usé en mis prácticas preprofesionales."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Laravel</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="PHP" data-d="Lenguaje de servidor muy usado en la web. Lo usé en el cotizador de TuPlus y en mis prácticas."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">PHP</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="API REST" data-d="Servicios que comunican la interfaz con la base de datos. Las diseño por capas, como en HuellitaVet y TuPlus Partners."><span class="lg lg-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg></span><span class="tn">API REST</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="JWT" data-d="Tokens para autenticar usuarios de forma segura. Los uso en TuPlus Partners y AppInventario."><span class="lg"><img src="https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/jsonwebtokens.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">JWT</span></button></li></ul>
+            <span class="join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="flow-col">
+            <div class="sk-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><h3>Bases de datos</h3><p>Donde viven los datos</p></div></div><ul class="tiles"><li><button type="button" class="tile" aria-pressed="false" data-n="MySQL" data-d="Base de datos relacional. La uso en TuPlus Partners, AppInventario y el cotizador de TuPlus."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">MySQL</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="PostgreSQL" data-d="Base de datos relacional robusta. La uso en HuellitaVet, junto con Supabase."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">PostgreSQL</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="SQL Server" data-d="Base de datos relacional de Microsoft. Está entre las bases de datos que manejo, junto a MySQL y PostgreSQL."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">SQL Server</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Supabase" data-d="Base de datos PostgreSQL con servicios listos para usar. La uso en HuellitaVet y en mis prácticas."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Supabase</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Sequelize" data-d="ORM para manejar la base de datos desde Node.js. Lo usé en AppInventario."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sequelize/sequelize-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Sequelize</span></button></li></ul>
+          </div>
+        </div>
+        <div class="duo">
+          <div class="frame sk">
+            <div class="sk-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><h3>Móvil y otros</h3></div></div><ul class="tiles"><li><button type="button" class="tile" aria-pressed="false" data-n="Java" data-d="Lenguaje para aplicaciones robustas. Lo usé para crear el Gestor de tareas en Android."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Java</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Android" data-d="Plataforma móvil. Desarrollé el Gestor de tareas con Java y RecyclerView."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/android/android-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Android</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="SQLite" data-d="Base de datos ligera dentro del teléfono. Guarda las tareas del Gestor de tareas."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">SQLite</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Python" data-d="Lenguaje versátil para automatizar y analizar datos. Tengo el certificado Fundamentos de Python 1 de Cisco."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Python</span></button></li></ul>
+          </div>
+          <div class="frame sk">
+            <div class="sk-head"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6 2.6-2.2Z"/></svg></span><div><h3>Herramientas</h3></div></div><ul class="tiles"><li><button type="button" class="tile" aria-pressed="false" data-n="Git" data-d="Control de versiones: guardo el historial de cada cambio y trabajo en equipo sin pisar el código de otros."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Git</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="GitHub" data-d="Aquí están los repositorios de mis proyectos, y desde ahí se despliegan algunos con GitHub Actions."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">GitHub</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Postman" data-d="Lo uso para probar y documentar las rutas de mis APIs antes de conectarlas a la interfaz."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Postman</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="Vercel" data-d="Plataforma donde publico mis aplicaciones, como TuPlus Partners y el Sistema de Matrícula."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">Vercel</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="VS Code" data-d="Mi editor de código para el trabajo diario, con extensiones y terminal integrada."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">VS Code</span></button></li><li><button type="button" class="tile" aria-pressed="false" data-n="R Studio" data-d="Entorno para analizar datos con el lenguaje R, parte de mis herramientas de análisis."><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/rstudio/rstudio-original.svg" alt="" width="28" height="28" loading="lazy"></span><span class="tn">R Studio</span></button></li></ul>
+          </div>
+        </div>
+        <div class="soft-wrap">
+          <h3 class="soft-title">Habilidades personales</h3>
+          <ul class="softs"><li><button type="button" class="frame soft-btn" aria-pressed="false" data-n="Trabajo en equipo" data-d="Participé en proyectos grupales como HuellitaVet y el cotizador web de TuPlus."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4 5"/></svg></span>Trabajo en equipo</button></li><li><button type="button" class="frame soft-btn" aria-pressed="false" data-n="Resolución de problemas" data-d="En mis prácticas corrijo errores y doy mantenimiento a aplicaciones reales."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg></span>Resolución de problemas</button></li><li><button type="button" class="frame soft-btn" aria-pressed="false" data-n="Aprendizaje autónomo" data-d="Aprendo tecnologías nuevas por mi cuenta; lo respaldan mis certificados de Cisco y Red Hat."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg></span>Aprendizaje autónomo</button></li><li><button type="button" class="frame soft-btn" aria-pressed="false" data-n="Responsabilidad y puntualidad" data-d="Cumplo con mis horarios y entregas, y mantengo mis compromisos con el equipo."><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>Responsabilidad y puntualidad</button></li></ul>
+        </div>
+        <div class="dock" role="status" aria-live="polite">
+          <span class="lg" id="dLogo"></span>
+          <div class="dock-txt">
+            <div class="dock-top"><strong id="dName"></strong><span class="dock-cat" id="dCat"></span></div>
+            <p id="dDesc"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="layout">
+      <div class="label"><h2>Proyectos</h2><p>24 proyectos seleccionados</p></div>
+      <div class="frame explorer">
+        <div class="tree" role="group" aria-label="Carpetas de proyectos">
+          <p class="tree-root"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>proyectos</p>
+          <div class="folder">
+          <button type="button" class="fold" aria-expanded="true" aria-controls="f-full-stack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="fn">Full Stack</span><span class="count">2</span></button>
+          <ul class="files" id="f-full-stack"><li><button type="button" class="file" data-p="huellitavet" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>HuellitaVet</span></button></li><li><button type="button" class="file" data-p="nova-salud-erp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Nova Salud · ERP</span></button></li></ul>
+        </div>
+          <div class="folder">
+          <button type="button" class="fold" aria-expanded="true" aria-controls="f-frontend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="fn">Frontend</span><span class="count">4</span></button>
+          <ul class="files" id="f-frontend"><li><button type="button" class="file" data-p="tuplus-cotizador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>TuPlus · Cotizador web</span></button></li><li><button type="button" class="file" data-p="matricula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Sistema de Matrícula SENATI</span></button></li><li><button type="button" class="file" data-p="portafolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Portafolio personal</span></button></li><li><button type="button" class="file" data-p="nova-salud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Nova Salud · Tienda en línea</span></button></li></ul>
+        </div>
+          <div class="folder">
+          <button type="button" class="fold" aria-expanded="true" aria-controls="f-movil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="fn">Móvil Android</span><span class="count">2</span></button>
+          <ul class="files" id="f-movil"><li><button type="button" class="file" data-p="gestor-tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Gestor de tareas</span></button></li><li><button type="button" class="file" data-p="mantenimiento-alumnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Mantenimiento de Alumnos</span></button></li></ul>
+        </div>
+          <div class="folder">
+          <button type="button" class="fold" aria-expanded="false" aria-controls="f-electronica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="fn">Electrónica</span><span class="count">16</span></button>
+          <ul class="files" id="f-electronica" hidden><li><button type="button" class="file" data-p="arduino-lcd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Pantalla LCD</span></button></li><li><button type="button" class="file" data-p="arduino-ultrasonico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Sensor ultrasónico</span></button></li><li><button type="button" class="file" data-p="arduino-led"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · LED, pulsador y potenciómetro</span></button></li><li><button type="button" class="file" data-p="arduino-buzzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Buzzer y sensor</span></button></li><li><button type="button" class="file" data-p="arduino-servo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Servomotor</span></button></li><li><button type="button" class="file" data-p="led-bateria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>LED con batería de 9 V</span></button></li><li><button type="button" class="file" data-p="arduino-lcd-mensaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · LCD con mensaje</span></button></li><li><button type="button" class="file" data-p="arduino-7-segmentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Displays de 7 segmentos</span></button></li><li><button type="button" class="file" data-p="arduino-temperatura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Sensor de temperatura</span></button></li><li><button type="button" class="file" data-p="arduino-lcd-simple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · LCD con conexión simple</span></button></li><li><button type="button" class="file" data-p="arduino-estacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Sensor ultrasónico, buzzer y LCD</span></button></li><li><button type="button" class="file" data-p="arduino-servo-sensor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Servomotor, sensor y LCD</span></button></li><li><button type="button" class="file" data-p="arduino-monitor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Monitor de temperatura</span></button></li><li><button type="button" class="file" data-p="arduino-teclado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Teclado y contraseña</span></button></li><li><button type="button" class="file" data-p="arduino-multisensor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Sistema con varios sensores</span></button></li><li><button type="button" class="file" data-p="arduino-seguridad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span>Arduino · Sistema con teclado y sensores</span></button></li></ul>
+        </div>
+        </div>
+        <div class="viewer">
+          <article class="proj" id="p-huellitavet">
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>full-stack</span><span class="sl">/</span><strong>huellitavet</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-huellitavet.png" alt="Vista previa de HuellitaVet" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Full Stack · Grupal</span>
+                  <h3>HuellitaVet</h3>
+                  <p class="what">Aplicación web para una clínica veterinaria de Lima.</p>
+                  <ul class="points"><li>Servicios filtrables y tienda con carrito y comprobante imprimible</li><li>Reserva de citas en 4 pasos con horarios disponibles reales</li><li>API REST por capas con pruebas automáticas</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="React"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">React</span></li><li title="Vite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vite</span></li><li title="Tailwind CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Tailwind CSS</span></li><li title="Node.js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Node.js</span></li><li title="Express"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/express/express-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Express</span></li><li title="PostgreSQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">PostgreSQL</span></li><li title="Supabase"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Supabase</span></li><li title="Vercel"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vercel</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://huellitavet.vercel.app/" target="_blank" rel="noopener">Ver demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="pl" href="https://github.com/TOM-979/huellitavet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>Ver código</a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-nova-salud-erp" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>full-stack</span><span class="sl">/</span><strong>nova-salud-erp</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-nova-salud-erp.png" alt="Vista previa de Nova Salud · ERP" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Full Stack</span>
+                  <h3>Nova Salud · ERP</h3>
+                  <p class="what">Panel interno de una botica: el mostrador y la tienda en línea sobre el mismo stock.</p>
+                  <ul class="points"><li>Inventario por lotes: se descuenta con cada venta y cada pedido web</li><li>Alertas de reposición y de productos por vencer</li><li>Boletas y reportes al momento de cobrar</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="React"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">React</span></li><li title="Vite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vite</span></li><li title="Vercel"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vercel</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://nova-salud-erp.vercel.app/" target="_blank" rel="noopener">Ver demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-tuplus-cotizador" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>frontend</span><span class="sl">/</span><strong>tuplus-cotizador</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-tuplus-cotizador.png" alt="Vista previa de TuPlus · Cotizador web" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Frontend · Equipo</span>
+                  <h3>TuPlus · Cotizador web</h3>
+                  <p class="what">Sitio de una agencia digital con cotizador interactivo.</p>
+                  <ul class="points"><li>Cotizador de 5 pasos con cambio de idioma y de moneda</li><li>Envío de la cotización por WhatsApp</li><li>Rediseño y migración a Astro con despliegue automático</li></ul>
+                  <p class="team meta">Repositorio de @kmael9499. Equipo: @leonardozx06 y @Antonbt-git.</p>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Astro"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/astro/astro-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Astro</span></li><li title="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">JavaScript</span></li><li title="CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">CSS</span></li><li title="PHP"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">PHP</span></li><li title="MySQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">MySQL</span></li><li title="GitHub Actions"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">GitHub Actions</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://kmael9499.github.io/tuplus/" target="_blank" rel="noopener">Ver demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="pl" href="https://github.com/kmael9499/tuplus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>Ver código</a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-matricula" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>frontend</span><span class="sl">/</span><strong>matricula</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-matricula.png" alt="Vista previa de Sistema de Matrícula SENATI" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Frontend</span>
+                  <h3>Sistema de Matrícula SENATI</h3>
+                  <p class="what">Directorio de alumnos con control del estado de matrícula.</p>
+                  <ul class="points"><li>Componentes React reutilizables</li><li>Cambiar el estado, seleccionar y eliminar alumnos</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="React"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">React</span></li><li title="Vite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vite</span></li><li title="Bootstrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Bootstrap</span></li><li title="Vercel"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vercel</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://app-escuela-five.vercel.app/" target="_blank" rel="noopener">Ver demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="pl" href="https://github.com/TOM-979/AppEscuela" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>Ver código</a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-portafolio" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>frontend</span><span class="sl">/</span><strong>portafolio</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-portafolio.png" alt="Vista previa de Portafolio personal" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Frontend · Personal</span>
+                  <h3>Portafolio personal</h3>
+                  <p class="what">Mi portafolio profesional: perfil, stack, proyectos y certificados.</p>
+                  <ul class="points"><li>Presentación, stack tecnológico y proyectos destacados</li><li>Certificados que se pueden ver en grande</li><li>Formulario de contacto y enlaces a mis redes</li></ul>
+                </div>
+                <div class="p-foot">
+                  
+                  <div class="links"><a class="pl main" href="https://portafolio-xi-flax-63.vercel.app/" target="_blank" rel="noopener">Ver demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-nova-salud" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>frontend</span><span class="sl">/</span><strong>nova-salud</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-nova-salud.png" alt="Vista previa de Nova Salud · Tienda en línea" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Frontend</span>
+                  <h3>Nova Salud · Tienda en línea</h3>
+                  <p class="what">Botica en línea para pedir medicamentos y recogerlos en tienda o recibirlos en casa.</p>
+                  <ul class="points"><li>Catálogo de 25 productos con búsqueda, categorías y orden por precio</li><li>Carrito guardado en el navegador y seguimiento de pedido</li><li>Opciones de recojo en tienda o delivery</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="React"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">React</span></li><li title="Vite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vite</span></li><li title="Vercel"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Vercel</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://nova-salud-tienda.vercel.app/" target="_blank" rel="noopener">Ver demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-lcd" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-lcd</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-lcd.png" alt="Vista previa de Arduino · Pantalla LCD" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Pantalla LCD</h3>
+                  <p class="what">Circuito en Tinkercad con una placa Arduino UNO y una pantalla LCD de 16×2.</p>
+                  <ul class="points"><li>Arduino UNO conectado a una pantalla LCD de 16×2</li><li>Cableado en protoboard con resistencia</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/1XG5g8D4eF4-neat-krunk-tumelo" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-ultrasonico" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-ultrasonico</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-ultrasonico.png" alt="Vista previa de Arduino · Sensor ultrasónico" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Sensor ultrasónico</h3>
+                  <p class="what">Circuito en Tinkercad con una placa Arduino UNO y un sensor ultrasónico HC-SR04.</p>
+                  <ul class="points"><li>Sensor ultrasónico HC-SR04 conectado a Arduino UNO</li><li>LED con resistencia en la protoboard</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/5LirlnPRJ0e-swanky-fyyran-robo" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-led" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-led</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-led.png" alt="Vista previa de Arduino · LED, pulsador y potenciómetro" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · LED, pulsador y potenciómetro</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO, un LED, un pulsador y un potenciómetro.</p>
+                  <ul class="points"><li>LED con resistencia, pulsador y potenciómetro en la protoboard</li><li>Entrada analógica conectada al potenciómetro</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/3XGTtPiJZDW-shiny-elzing-lappi" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-buzzer" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-buzzer</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-buzzer.png" alt="Vista previa de Arduino · Buzzer y sensor" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Buzzer y sensor</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO, un buzzer y un sensor.</p>
+                  <ul class="points"><li>Buzzer y sensor conectados en la protoboard</li><li>Entrada analógica A0 para leer el sensor</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/2hfDYnANNdk-ingenious-gogo-tumelo" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-servo" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-servo</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-servo.png" alt="Vista previa de Arduino · Servomotor" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Servomotor</h3>
+                  <p class="what">Circuito en Tinkercad con una placa Arduino UNO y un servomotor.</p>
+                  <ul class="points"><li>Servomotor conectado a Arduino UNO</li><li>Alimentación, tierra y señal cableadas a la placa</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/48EeWcdwcwp-super-jarv" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-led-bateria" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>led-bateria</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-led-bateria.png" alt="Vista previa de LED con batería de 9 V" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica</span>
+                  <h3>LED con batería de 9 V</h3>
+                  <p class="what">Circuito básico en Tinkercad: un LED alimentado por una batería de 9 V.</p>
+                  <ul class="points"><li>LED montado en una protoboard</li><li>Alimentación con batería de 9 V</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/dtVYk42KvJJ-grand-krunk" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-lcd-mensaje" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-lcd-mensaje</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-lcd-mensaje.png" alt="Vista previa de Arduino · LCD con mensaje" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · LCD con mensaje</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO y una pantalla LCD de 16×2 que muestra un mensaje de texto.</p>
+                  <ul class="points"><li>Pantalla LCD de 16×2 conectada a Arduino UNO</li><li>Resistencias y cableado en protoboard</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/2ZMonapHujC-epic-krunk" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-7-segmentos" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-7-segmentos</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-7-segmentos.png" alt="Vista previa de Arduino · Displays de 7 segmentos" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Displays de 7 segmentos</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO y dos displays de 7 segmentos.</p>
+                  <ul class="points"><li>Dos displays de 7 segmentos controlados por Arduino UNO</li><li>Resistencias limitadoras en protoboard</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/fgl1NHGd6Tx-fabulous-uusam" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-temperatura" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-temperatura</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-temperatura.png" alt="Vista previa de Arduino · Sensor de temperatura" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Sensor de temperatura</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO, un sensor de temperatura y una pantalla LCD de 16×2.</p>
+                  <ul class="points"><li>Sensor de temperatura leído por Arduino UNO</li><li>Pantalla LCD de 16×2 con la lectura</li><li>Potenciómetro y cableado en protoboard</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/doHA4MdmmCP-terrific-sango-hillar" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-lcd-simple" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-lcd-simple</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-lcd-simple.png" alt="Vista previa de Arduino · LCD con conexión simple" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · LCD con conexión simple</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO y una pantalla LCD conectada con solo 4 cables.</p>
+                  <ul class="points"><li>Pantalla LCD conectada a Arduino UNO con 4 cables</li><li>Alimentación, tierra y líneas de datos</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/6Im2j6qqi09-fabulous-borwo-elzing" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-estacion" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-estacion</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-estacion.png" alt="Vista previa de Arduino · Sensor ultrasónico, buzzer y LCD" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Sensor ultrasónico, buzzer y LCD</h3>
+                  <p class="what">Circuito en Tinkercad con varios componentes conectados a una placa Arduino UNO.</p>
+                  <ul class="points"><li>Sensor ultrasónico HC-SR04, buzzer y pulsador</li><li>LEDs verde y rojo y pantalla LCD de 16×2</li><li>Potenciómetro y resistencias en protoboard</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/7BOIbxMmYFb-neat-sango-gogo" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-servo-sensor" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-servo-sensor</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-servo-sensor.png" alt="Vista previa de Arduino · Servomotor, sensor y LCD" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Servomotor, sensor y LCD</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO, un servomotor, un sensor y una pantalla LCD.</p>
+                  <ul class="points"><li>Servomotor con rueda, sensor y LED con resistencia</li><li>Pantalla LCD de 16×2 conectada a Arduino UNO</li><li>Diseñado y simulado en Tinkercad</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/dC3KphEvJeM-glorious-allis-rottis" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-monitor" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-monitor</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-monitor.png" alt="Vista previa de Arduino · Monitor de temperatura" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Monitor de temperatura</h3>
+                  <p class="what">Circuito en Tinkercad que muestra la temperatura y un estado en una pantalla LCD.</p>
+                  <ul class="points"><li>Sensor de temperatura leído por Arduino UNO</li><li>LCD con la temperatura (24.8 °C) y el estado «Normal»</li><li>Servomotor y LED con resistencia</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/atIaw1suLTJ-grand-stantia-turing" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-teclado" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-teclado</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-teclado.png" alt="Vista previa de Arduino · Teclado y contraseña" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Teclado y contraseña</h3>
+                  <p class="what">Circuito en Tinkercad con Arduino UNO, un teclado de 4×4 y una pantalla LCD que pide una contraseña.</p>
+                  <ul class="points"><li>Teclado matricial 4×4 conectado a Arduino UNO</li><li>Pantalla LCD con el texto «Contraseña:»</li><li>Servomotor, buzzer y LEDs de colores</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/1Wsz3jqpuVc-sizzling-bruticus" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-multisensor" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-multisensor</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-multisensor.png" alt="Vista previa de Arduino · Sistema con varios sensores" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Sistema con varios sensores</h3>
+                  <p class="what">Circuito en Tinkercad con una placa Arduino UNO y varios sensores conectados.</p>
+                  <ul class="points"><li>Sensor de movimiento (PIR), ultrasónico y de temperatura</li><li>Buzzer y pantalla LCD de 16×2</li><li>Potenciómetro y dos protoboards</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/2Z3ecuuhrBb-funky-densor" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-arduino-seguridad" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>electronica</span><span class="sl">/</span><strong>arduino-seguridad</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-arduino-seguridad.png" alt="Vista previa de Arduino · Sistema con teclado y sensores" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Electrónica · Arduino</span>
+                  <h3>Arduino · Sistema con teclado y sensores</h3>
+                  <p class="what">Circuito en Tinkercad que combina teclado, sensores, buzzer, servomotor y pantalla LCD.</p>
+                  <ul class="points"><li>Teclado 4×4 y sensores ultrasónico, PIR y de temperatura</li><li>Buzzer, LEDs, servomotor y pantalla LCD de 16×2</li><li>Alimentado con un portapilas de 4 pilas AA</li></ul>
+                  <p class="team meta">Remix de un diseño de Tinkercad.</p>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Arduino"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Arduino</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://www.tinkercad.com/things/9ncN2UMcG1q-tom" target="_blank" rel="noopener">Ver circuito<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-gestor-tareas" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>movil</span><span class="sl">/</span><strong>gestor-tareas</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-gestor-tareas.png" alt="Vista previa de Gestor de tareas" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Móvil Android</span>
+                  <h3>Gestor de tareas</h3>
+                  <p class="what">Aplicación móvil para organizar tareas.</p>
+                  <ul class="points"><li>Crear, editar y eliminar tareas con estado y fecha de vencimiento</li><li>Filtros y contador de avance</li><li>Datos guardados en el teléfono con SQLite</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Java"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Java</span></li><li title="Android"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/android/android-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Android</span></li><li title="SQLite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">SQLite</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://github.com/TOM-979/appTarea" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>Ver código</a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="proj" id="p-mantenimiento-alumnos" hidden>
+            <div class="pathbar"><span>proyectos</span><span class="sl">/</span><span>movil</span><span class="sl">/</span><strong>mantenimiento-alumnos</strong></div>
+            <div class="proj-grid">
+              <div class="shot"><img src="assets/proy-mantenimiento-alumnos.png" alt="Vista previa de Mantenimiento de Alumnos" width="1280" height="800" loading="lazy"></div>
+              <div class="p-main">
+                <div>
+                  <span class="cat">Móvil Android</span>
+                  <h3>Mantenimiento de Alumnos</h3>
+                  <p class="what">Aplicación Android para registrar alumnos.</p>
+                  <ul class="points"><li>Registro con nombre, teléfono y correo electrónico</li><li>Pantalla de registro y menú de opciones</li><li>Base de datos local con SQLite</li></ul>
+                </div>
+                <div class="p-foot">
+                  <ul class="tech-ico" aria-label="Tecnologías"><li title="Java"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Java</span></li><li title="Android"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/android/android-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">Android</span></li><li title="SQLite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" width="24" height="24" loading="lazy"><span class="sr">SQLite</span></li></ul>
+                  <div class="links"><a class="pl main" href="https://github.com/TOM-979/AppMantenimientoAlumnos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>Ver código</a></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section id="certificados">
+    <div class="layout">
+      <div class="label"><h2>Certificados</h2><p>9 certificados · pasa el cursor y toca uno para verlo</p></div>
+      <ul class="hand" aria-label="Certificados">
+        <li style="--i:0;--r:-18.0deg;--y:35px"><button type="button" class="hc" data-f="perur-backend" data-g="pr" data-org="Perú Responde · Ministerio de Trabajo y Promoción del Empleo" data-t="Desarrollo Back-End (nivel básico)" data-m="12 de noviembre de 2026 · 30 horas lectivas · Nota 16/20" aria-label="Ver certificado: Desarrollo Back-End (nivel básico)"><span class="hc-img"><img src="assets/certificados/perur-backend-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Perú Responde</span></span><strong>Desarrollo Back-End (nivel básico)</strong><small>12 nov 2026</small></span></button></li>
+        <li style="--i:1;--r:-13.5deg;--y:20px"><button type="button" class="hc" data-f="perur-frontend" data-g="pr" data-org="Perú Responde · Ministerio de Trabajo y Promoción del Empleo" data-t="Desarrollo Front-End (nivel básico)" data-m="12 de noviembre de 2026 · 30 horas lectivas · Nota 15/20" aria-label="Ver certificado: Desarrollo Front-End (nivel básico)"><span class="hc-img"><img src="assets/certificados/perur-frontend-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Perú Responde</span></span><strong>Desarrollo Front-End (nivel básico)</strong><small>12 nov 2026</small></span></button></li>
+        <li style="--i:2;--r:-9.0deg;--y:9px"><button type="button" class="hc" data-f="redhat-rh124" data-g="rh" data-org="Red Hat" data-t="Red Hat System Administration I (RH124), versión 9.3" data-m="28 de mayo de 2025 · Certificado de asistencia · 40 horas · Verificable en Credly" aria-label="Ver certificado: Red Hat System Administration I (RH124), versión 9.3"><span class="hc-img"><img src="assets/certificados/redhat-rh124-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Red Hat</span><span class="hc-star" title="Destacado">★</span></span><strong>Red Hat System Administration I (RH124), versión 9.3</strong><small>28 may 2025</small></span></button></li>
+        <li style="--i:3;--r:-4.5deg;--y:2px"><button type="button" class="hc" data-f="python-fundamentos-1" data-g="ci" data-org="Cisco Networking Academy" data-t="Fundamentos de Python 1" data-m="25 de noviembre de 2024" aria-label="Ver certificado: Fundamentos de Python 1"><span class="hc-img"><img src="assets/certificados/python-fundamentos-1-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Cisco</span></span><strong>Fundamentos de Python 1</strong><small>25 nov 2024</small></span></button></li>
+        <li style="--i:4;--r:0.0deg;--y:0px"><button type="button" class="hc" data-f="ciencia-de-datos" data-g="ci" data-org="Cisco Networking Academy" data-t="Introducción a la Ciencia de Datos" data-m="15 de noviembre de 2024" aria-label="Ver certificado: Introducción a la Ciencia de Datos"><span class="hc-img"><img src="assets/certificados/ciencia-de-datos-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Cisco</span></span><strong>Introducción a la Ciencia de Datos</strong><small>15 nov 2024</small></span></button></li>
+        <li style="--i:5;--r:4.5deg;--y:2px"><button type="button" class="hc" data-f="hardware" data-g="ci" data-org="Cisco Networking Academy" data-t="Conceptos básicos de hardware de computadora" data-m="25 de octubre de 2024" aria-label="Ver certificado: Conceptos básicos de hardware de computadora"><span class="hc-img"><img src="assets/certificados/hardware-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Cisco</span></span><strong>Conceptos básicos de hardware de computadora</strong><small>25 oct 2024</small></span></button></li>
+        <li style="--i:6;--r:9.0deg;--y:9px"><button type="button" class="hc" data-f="redes" data-g="ci" data-org="Cisco Networking Academy" data-t="Conceptos básicos de redes" data-m="5 de octubre de 2024" aria-label="Ver certificado: Conceptos básicos de redes"><span class="hc-img"><img src="assets/certificados/redes-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Cisco</span></span><strong>Conceptos básicos de redes</strong><small>5 oct 2024</small></span></button></li>
+        <li style="--i:7;--r:13.5deg;--y:20px"><button type="button" class="hc" data-f="ciberseguridad" data-g="ci" data-org="Cisco Networking Academy" data-t="Introducción a la ciberseguridad" data-m="20 de septiembre de 2024" aria-label="Ver certificado: Introducción a la ciberseguridad"><span class="hc-img"><img src="assets/certificados/ciberseguridad-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Cisco</span></span><strong>Introducción a la ciberseguridad</strong><small>20 sep 2024</small></span></button></li>
+        <li style="--i:8;--r:18.0deg;--y:35px"><button type="button" class="hc" data-f="iot" data-g="ci" data-org="Cisco Networking Academy" data-t="Internet de las Cosas y transformación digital" data-m="20 de septiembre de 2024" aria-label="Ver certificado: Internet de las Cosas y transformación digital"><span class="hc-img"><img src="assets/certificados/iot-mini.jpg" alt="" width="640" height="480" loading="lazy"></span><span class="hc-body"><span class="hc-top"><span class="hc-badge">Cisco</span></span><strong>Internet de las Cosas y transformación digital</strong><small>20 sep 2024</small></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="layout">
+      <div class="label"><h2>Contacto</h2><p>Disponibilidad inmediata</p></div>
+      <div class="frame contact">
+        <div class="c-info">
+          <h3>¿Construimos algo <span class="hl">juntos</span>?</h3>
+          <p>¿Tienes un proyecto o una oportunidad de prácticas? Tengo disponibilidad inmediata y estaré encantado de conversar contigo.</p>
+          <ul class="c-list"><li><a class="crow" href="mailto:llamoccaaguerojeampier@gmail.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ct"><small>Correo</small><strong>llamoccaaguerojeampier@gmail.com</strong></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="crow" href="https://wa.me/51962307315" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span class="ct"><small>Celular / WhatsApp</small><strong>962 307 315</strong></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="crow" href="https://www.linkedin.com/in/jaenpier-llamocca-aguero-9073893b3" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span><span class="ct"><small>LinkedIn</small><strong>Jaenpier Tom Llamocca Aguero</strong></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><a class="crow" href="https://github.com/TOM-979" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><span class="ct"><small>GitHub</small><strong>github.com/TOM-979</strong></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li><li><div class="crow static"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="ct"><small>Ubicación</small><strong>Lima, Perú</strong></span></div></li></ul>
+        </div>
+        <form class="c-form" id="contactForm" novalidate>
+          <div class="f-row">
+            <div class="field">
+              <label for="cName">Nombre</label>
+              <input id="cName" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+            </div>
+            <div class="field">
+              <label for="cMail">Correo</label>
+              <input id="cMail" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cMsg">Mensaje</label>
+            <textarea id="cMsg" name="mensaje" rows="6" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+          </div>
+          <button class="btn send" type="submit">Enviar mensaje<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button>
+          <p class="f-note" id="formNote" role="status">Al enviar se abrirá tu correo con el mensaje listo.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="cdlg" id="certDlg" aria-labelledby="cdTitle">
+  <div class="cd-bar">
+    <div class="cd-txt"><span class="cd-org" id="cdOrg"></span><strong id="cdTitle"></strong><span class="cd-meta" id="cdMeta"></span></div>
+    <div class="cd-act">
+      <button type="button" class="cd-btn" id="cdPrev" aria-label="Certificado anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button type="button" class="cd-btn" id="cdNext" aria-label="Certificado siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <a class="cd-btn dl" id="cdPdf" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Descargar PDF</span></a>
+      <button type="button" class="cd-btn" id="cdClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="cd-view"><img id="cdImg" alt=""></div>
+</dialog>
+
+<footer>
+  <div class="foot">
+    <span>© <span id="year">2026</span> Jaenpier Tom Llamocca Aguero · Lima, Perú</span>
+    <a href="#perfil">Volver arriba</a>
+  </div>
+</footer>
+
+<script>
+  /* Si pones la carpeta "assets" con tu foto junto a este archivo, deja IMG_BASE vacío.
+     Mientras tanto usa la foto de tu portafolio actual. Si no carga, se muestran tus iniciales. */
+  var IMG_BASE = "https://portafolio-tom-460d.vercel.app/";
+  document.querySelectorAll('img[data-src]').forEach(function(img){
+    img.addEventListener('error', function(){ img.style.display = 'none'; });
+    img.src = IMG_BASE + img.getAttribute('data-src');
+  });
+
+  /* Menú en celular: Enter o Espacio abren, Esc cierra y devuelve el foco al botón */
+  var menu = document.getElementById('menu');
+  var btn = document.getElementById('menuBtn');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+  btn.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); }
+  });
+
+
+  /* Habilidades: al elegir una ficha se muestra su detalle en el panel fijo */
+  var dock = document.querySelector('.dock');
+  var dLogo = document.getElementById('dLogo'), dName = document.getElementById('dName'), dCat = document.getElementById('dCat'), dDesc = document.getElementById('dDesc');
+  var skillBtns = document.querySelectorAll('.tile, .soft-btn');
+  function pick(btn, quiet){
+    skillBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === btn); });
+    var box = btn.closest('.flow-col, .sk, .soft-wrap');
+    var cat = box.querySelector('.sk-head h3, .soft-title');
+    var lg = btn.querySelector('.lg'), ico = btn.querySelector('.ico');
+    dLogo.className = 'lg' + (lg ? (lg.classList.contains('lg-svg') ? ' lg-svg' : '') : ' lg-svg');
+    dLogo.innerHTML = (lg || ico).innerHTML;
+    dName.textContent = btn.getAttribute('data-n');
+    dCat.textContent = cat ? cat.textContent : '';
+    dDesc.textContent = btn.getAttribute('data-d');
+    if (!quiet) { dock.classList.remove('swap'); void dock.offsetWidth; dock.classList.add('swap'); }
+  }
+  skillBtns.forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
+  pick(document.querySelector('.tile'), true);
+
+  /* Proyectos: carpetas que se abren y archivos que se eligen */
+  document.querySelectorAll('.fold').forEach(function(f){
+    f.addEventListener('click', function(){
+      var open = f.getAttribute('aria-expanded') === 'true';
+      f.setAttribute('aria-expanded', !open);
+      document.getElementById(f.getAttribute('aria-controls')).hidden = open;
+      if (!open) {
+        var tree = f.closest('.tree'), box = f.parentElement;
+        tree.scrollTo({ top: Math.max(0, box.offsetTop - 56), behavior: 'smooth' });
+      }
+    });
+  });
+  var files = document.querySelectorAll('.file');
+  files.forEach(function(b){
+    b.addEventListener('click', function(){
+      files.forEach(function(x){ x.removeAttribute('aria-current'); });
+      b.setAttribute('aria-current', 'true');
+      document.querySelectorAll('.proj').forEach(function(p){ p.hidden = p.id !== 'p-' + b.getAttribute('data-p'); });
+    });
+  });
+
+
+  /* Certificados: abanico de cartas y ventana para ampliar */
+  var hcs = document.querySelectorAll('.hc'), cdlg = document.getElementById('certDlg'), cdIdx = 0;
+  function showCert(i){
+    cdIdx = (i + hcs.length) % hcs.length;
+    var b = hcs[cdIdx], f = b.getAttribute('data-f');
+    document.getElementById('cdOrg').textContent = b.getAttribute('data-org');
+    document.getElementById('cdTitle').textContent = b.getAttribute('data-t');
+    document.getElementById('cdMeta').textContent = b.getAttribute('data-m');
+    var img = document.getElementById('cdImg');
+    img.src = 'assets/certificados/' + f + '.jpg';
+    img.alt = 'Certificado: ' + b.getAttribute('data-t');
+    var pdf = document.getElementById('cdPdf');
+    pdf.href = 'assets/certificados/' + f + '.pdf';
+    pdf.setAttribute('download', f + '.pdf');
+    document.querySelector('.cd-view').scrollTop = 0;
+  }
+  hcs.forEach(function(b, i){ b.addEventListener('click', function(){ showCert(i); cdlg.showModal(); }); });
+  document.getElementById('cdPrev').addEventListener('click', function(){ showCert(cdIdx - 1); });
+  document.getElementById('cdNext').addEventListener('click', function(){ showCert(cdIdx + 1); });
+  document.getElementById('cdClose').addEventListener('click', function(){ cdlg.close(); });
+  cdlg.addEventListener('click', function(e){ if (e.target === cdlg) cdlg.close(); });
+  cdlg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') { showCert(cdIdx - 1); }
+    if (e.key === 'ArrowRight') { showCert(cdIdx + 1); }
+  });
+
+  /* Contacto: abre el correo con el mensaje ya escrito */
+  var cf = document.getElementById('contactForm'), note = document.getElementById('formNote');
+  cf.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = { n: cf.nombre, c: cf.correo, m: cf.mensaje }, ok = true, first = null;
+    Object.keys(f).forEach(function(k){
+      var el = f[k], bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      el.setAttribute('aria-invalid', bad);
+      if (bad) { ok = false; if (!first) first = el; }
+    });
+    if (!ok) { note.className = 'f-note err'; note.textContent = 'Completa tu nombre, un correo válido y el mensaje.'; first.focus(); return; }
+    var subject = 'Contacto desde tu portafolio: ' + cf.nombre.value.trim();
+    var body = cf.mensaje.value.trim() + '\n\n' + cf.nombre.value.trim() + '\n' + cf.correo.value.trim();
+    window.location.href = 'mailto:llamoccaaguerojeampier@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    note.className = 'f-note ok';
+    note.textContent = 'Se abrió tu correo con el mensaje. Solo falta enviarlo desde ahí.';
+  });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
