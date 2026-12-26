@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "alias": ["jaenpier-llamocca"],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "jaenpier-llamocca.vercel.app" }],
+      "destination": "/proyectos",
+      "permanent": false
+    }
+  ]
+}
